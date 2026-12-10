@@ -9,8 +9,16 @@ const bytes = text => Uint8Array.from(atob(text.replace(/-/g,'+').replace(/_/g,'
     document.open();
     document.write(new TextDecoder().decode(letter));
     document.close();
-  } catch {
-    document.querySelector('p').textContent = 'Bu bağlantıyla mektup açılamadı.';
-  }
+    
+    const music = new Audio('./music.mp3');
+    music.loop = true;
+    music.volume = 0.35;
+
+    document.querySelector('.lid').addEventListener('click', () => {
+        music.play().catch(console.error);
+    }, { once: true });
+      } catch {
+        document.querySelector('p').textContent = 'Bu bağlantıyla mektup açılamadı.';
+      }
 })();
 </script></html>
